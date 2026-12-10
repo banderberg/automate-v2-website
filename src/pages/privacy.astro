@@ -1,7 +1,6 @@
 ---
-// Restates the AutoMate app's privacy policy (automate-v2/docs/PRIVACY-POLICY.md)
-// for the app as shipped on Google Play. The drive-recording sections in that
-// file describe a feature that has not shipped yet; add them here when it does.
+// Restates the AutoMate app's privacy policy (automate-v2/docs/PRIVACY-POLICY.md),
+// including automatic drive detection. Keep the two in step.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL } from '../lib/facts';
 
@@ -22,6 +21,7 @@ const path = '/privacy/';
         This is the privacy policy of the AutoMate Android app. This page is the governing copy; the app and its
         Play Store listing link here.
       </p>
+      <p class="lede"><strong>Last updated:</strong> December 8, 2026</p>
     </header>
 
     <section>
@@ -29,6 +29,7 @@ const path = '/privacy/';
       <ul>
         <li>Your vehicles, fill-ups, services, expenses and reminders are stored on your phone. There is no AutoMate account or AutoMate server holding them. Android’s own backup may copy them to your Google account (see below).</li>
         <li>The app shows no ads and sells no data. Data goes only to the service providers named below.</li>
+        <li>Automatic drive detection is optional and off by default. If you turn it on, AutoMate uses your location in the background to record your drives. Routes are stored on your phone, never uploaded to us or any third party by AutoMate.</li>
         <li>It sends pseudonymous crash reports and usage statistics. You can turn usage statistics off.</li>
         <li>To check for safety recalls, each vehicle’s year, make and model are sent to the US government’s free NHTSA recall service, and a saved VIN to NHTSA’s VIN decoder. You can turn recall checks off.</li>
       </ul>
@@ -39,7 +40,7 @@ const path = '/privacy/';
       <p>
         Everything you enter (vehicles, fuel logs, service records, expenses, reminders and settings) is stored locally
         on your device in a SQLite database. There is no AutoMate account, cloud storage or remote database for your
-        records. Your records leave your device only when you choose to export or back them up, or when Android’s
+        records. Your records leave your device only when you choose to export or back them up (including automatic backup to a folder you pick), or when Android’s
         built-in backup copies them to your Google account (described under “Export, backup and restore”).
       </p>
       <p>AutoMate sends limited data over the internet only in these cases:</p>
@@ -70,6 +71,11 @@ const path = '/privacy/';
           integrity check) contact Google servers. They send standard app and device identifiers, including a Firebase
           installation ID.
         </li>
+        <li>
+          <strong>Drive addresses.</strong> If you turn on automatic drive detection, the start and end coordinates of a
+          recorded drive are sent to Android’s address service (the Geocoder, usually provided by Google) to turn them
+          into street addresses. See “Automatic drive detection” below.
+        </li>
         <li><strong>Usage analytics and crash reports,</strong> described below.</li>
       </ul>
     </section>
@@ -79,7 +85,11 @@ const path = '/privacy/';
       <p>
         AutoMate collects pseudonymous usage data through Firebase Analytics to improve the app: app opens and session
         length, which features are used (for example adding a fill-up or creating a reminder), screen navigation, and
-        device type and OS version. It is tied to a random Firebase installation ID, not to your name or email, and includes no names, email addresses or phone numbers.
+        device type and OS version. It also records whether automatic drive detection was turned on or off, which permission
+        step was reached, and how many drives were saved (counts only). For each recorded drive it records the phone’s
+        battery level at the start and end of recording, whether it was charging, how long it recorded and how often it
+        took a location fix, so we can measure how much battery drive recording uses (no location, time of day or drive
+        details). Analytics events never contain locations, addresses, routes or distances. It is tied to a random Firebase installation ID, not to your name or email, and includes no names, email addresses or phone numbers.
       </p>
       <p>
         You can turn this off at any time in <strong>Settings, Privacy, Share Usage Data</strong>. When it is off, no
@@ -99,18 +109,117 @@ const path = '/privacy/';
     <section>
       <h2>What the app does not do</h2>
       <ul>
+        <li>No routes, locations or drive history uploaded to our servers or any third-party server.</li>
         <li>No advertising SDKs or ad tracking.</li>
         <li>No user profiling.</li>
         <li>No cookies or web beacons.</li>
-        <li>No data is sold. Data is shared only with the service providers described in this policy (Google and Firebase, NHTSA for VIN lookups and recall checks, and Resend for the install notification).</li>
+        <li>No data is sold. Data is shared only with the service providers described in this policy (Google and Firebase, NHTSA for VIN lookups, recall checks and complaints, and Resend for the install notification). Backups you send to a folder or service you choose (for example Google Drive) are handled by that service, not by AutoMate.</li>
         <li>No collection of names, email addresses or phone numbers.</li>
         <li>No account: no sign-up, no login.</li>
       </ul>
     </section>
 
+    <section id="automatic-drive-detection">
+      <h2>Automatic drive detection</h2>
+      <p>
+        Automatic drive detection is optional and is <strong>off by default</strong>. It only runs after you turn on
+        <strong>Settings, Drive detection</strong> and complete the permission steps. When it is on, AutoMate detects
+        when you start and stop driving and records each drive so you can mark it as Business or Personal.
+      </p>
+      <p>The app shows this disclosure before it asks for location permission:</p>
+      <p>
+        “AutoMate uses your location in the background to detect and record your drives, even when the app is closed.
+        Routes are stored on this phone and in your backups. Start and end points are sent to Android’s address service
+        to show street addresses.”
+      </p>
+      <h3>How it works</h3>
+      <ul>
+        <li>
+          <strong>Detection.</strong> AutoMate uses Android’s activity recognition and a geofence around the place you
+          last parked to notice that you may have started driving. While detection is on and you are parked, AutoMate
+          also asks Android for periodic low-power location updates (roughly once a minute) to notice that you have
+          moved away. These parked-time location checks are used only on your phone to decide whether a drive may have
+          started. Individual checks aren’t saved as a route and are not uploaded; the app remembers only your last
+          parked spot, which it needs to notice when you move away. They run without a notification. When detection
+          starts (and again after a reboot) AutoMate also asks for a high-accuracy location fix to learn where you are
+          parked, and retries if that fails.
+        </li>
+        <li>
+          <strong>Recording.</strong> When a possible drive is being checked or recorded, AutoMate runs an Android
+          foreground service with a visible notification (“Checking for a drive” or “Recording a drive”) and collects
+          more frequent, more accurate location, including when the app is closed or not in use. Only these fixes, taken
+          while a drive is open, are saved as the drive’s route. The service stops when the drive ends.
+        </li>
+        <li>
+          <strong>Saving.</strong> When a drive ends, the app keeps its start and end times, start and end points,
+          distance, and the route points (the GPS fixes recorded along the way). The recording is held in a private
+          database on your phone until the app saves the drive. For troubleshooting, the raw recordings of your last 5
+          drives stay in that private database (older ones are deleted). They are excluded from backups and leave your
+          phone only if you share the detection log from Settings. A raw recording is deleted when you delete its drive,
+          delete a vehicle, turn detection off, or reset the app’s data.
+        </li>
+      </ul>
+      <h3>Where your drive data is stored</h3>
+      <p>
+        Drive data, including routes, is stored on your phone, in the app’s private storage. Routes are never uploaded
+        to our servers or to any third party by AutoMate. We do not have a server that could receive them. The routes
+        are part of AutoMate’s database, so they are included in the backups described below.
+      </p>
+      <p>Copies of this data can exist in two other places, both under your control or Android’s:</p>
+      <ul>
+        <li>
+          <strong>Backup files you create.</strong> The backup file made by AutoMate’s Backup feature contains your whole
+          database, so it includes your drives and routes. Where that file goes is up to you.
+        </li>
+        <li>
+          <strong>Android device backup.</strong> Android may back up AutoMate’s database, including your saved drives
+          and routes, to your Google account if you have Android’s own backup turned on in your phone’s settings, and may
+          copy it when you set up a new phone. This is handled by Android and Google, not by AutoMate, and follows your
+          device and Google account settings. The temporary recording database and detection state that AutoMate keeps
+          while a drive is being captured are excluded from Android backup and device transfer.
+        </li>
+      </ul>
+      <h3>Lookups that leave your device</h3>
+      <p>
+        To show a street address for the start and end of a drive, the app sends <strong>only the start and end
+        coordinates</strong> of each drive to Android’s address service (the Geocoder, usually provided by Google).
+        Routes and the points in between are not sent. The address service is run by the platform, not by AutoMate, and
+        is subject to its provider’s privacy policy. If the lookup is unavailable, the drive is saved without an address
+        and you can type one in.
+      </p>
+      <p>
+        When you open a drive, its route is drawn on a Google map. The map images for the area shown are downloaded from
+        Google Maps, so Google receives which area is being viewed, together with your IP address and standard device
+        information. The route points, times and other drive details are not sent. Google’s privacy policy applies to the
+        map service. If the map cannot load, the route is drawn without a map.
+      </p>
+      <h3>Your controls</h3>
+      <ul>
+        <li>
+          <strong>Turn off or pause.</strong> Turn detection off at any time in <strong>Settings, Drive detection</strong>,
+          or pause it for one hour or until tomorrow. Turning it off or pausing it stops the location updates, the
+          geofences and any foreground service, so no location is collected until you turn it back on or the pause ends.
+        </li>
+        <li>
+          <strong>Delete drives.</strong> You can delete any drive (“Not a drive”) and nothing is retained, including its
+          raw troubleshooting recording. Deleting a vehicle also deletes its drives and every raw troubleshooting
+          recording.
+        </li>
+        <li>
+          <strong>Revoke permissions.</strong> You can withdraw location, physical activity, or notification access in
+          Android settings at any time. Detection then shows “Needs permission” and stops.
+        </li>
+        <li>
+          <strong>Remove everything.</strong> Uninstalling the app or clearing its storage removes all drive data from
+          your phone. Turning detection off deletes the raw troubleshooting recordings; your saved drives stay until you
+          delete them.
+        </li>
+      </ul>
+    </section>
+
     <section>
       <h2>Permissions</h2>
-      <p>Each permission is requested only when you take an action that needs it, never on first launch.</p>
+      <p>Each permission is requested only when you take an action that needs it, never on first launch. Background location is used only after you turn on automatic drive detection.</p>
       <h3>Camera</h3>
       <p>
         When you tap the camera button to photograph a receipt or your vehicle, or to scan a VIN barcode. Photos are
@@ -123,12 +232,31 @@ const path = '/privacy/';
       <h3>Location</h3>
       <p>
         When you tap “Use current location” while adding a gas station or service shop. AutoMate reads your position
-        once and saves it with that place, on your device. It does not track your location in the background.
+        once and saves it with that place, on your device. This use never tracks your location in the background.
+      </p>
+      <h3>Location, including background location (automatic drive detection only)</h3>
+      <p>
+        Requested only when you turn on automatic drive detection in <strong>Settings, Drive detection</strong>. The app
+        first shows the disclosure above, then asks for precise location, then for “Allow all the time”. It lets
+        AutoMate detect and record your drives while the app is closed. A foreground service with a visible notification
+        runs while a drive is being checked or recorded. AutoMate does not collect location when detection is off,
+        paused, or permission is not granted. While you are parked it takes only periodic low-power location checks that
+        are not saved. Routes are stored on your device, not uploaded. Only the start and end coordinates of a drive are
+        sent to Android’s address service to look up street addresses.
+      </p>
+      <h3>Physical activity</h3>
+      <p>
+        Requested only when you turn on automatic drive detection. It lets Android tell AutoMate when you start or stop
+        being in a vehicle, so the app can stay idle until you may be driving. Activity data is not uploaded and is used
+        only to start and end drive recording.
       </p>
       <h3>Notifications</h3>
       <p>
-        When you create your first maintenance reminder. Reminder notifications are generated on your device; no
-        notification data goes to or from a server.
+        When you create your first maintenance reminder, or when you turn on automatic drive detection. They allow local
+        reminders for maintenance items you configured (for example, “Oil change due for My Car”), the notification
+        Android requires while a drive is being recorded, and a message when a drive has been saved. These notifications
+        are generated entirely on your device. AutoMate does not use push notifications from a server, and no
+        notification data goes to or from any external service.
       </p>
     </section>
 
@@ -137,7 +265,18 @@ const path = '/privacy/';
       <p>
         You can export your data as CSV or PDF at any time, filtered by vehicle and date range. You can also back up
         your database to a file and restore it later. Both are shared through your phone’s standard share sheet, so you
-        decide where the file goes.
+        decide where the file goes. The backup file includes everything in your database, including any drives and routes
+        recorded by automatic drive detection.
+      </p>
+      <h3>Automatic backup</h3>
+      <p>
+        If you turn on automatic backup, AutoMate saves a backup file into a folder you choose, such as a Google Drive
+        folder. It contains your records database and, unless they are too large, the photos and documents you attached.
+        AutoMate makes it when you leave the app after changing something, keeps the newest automatic copy and deletes
+        older automatic copies. It never changes other files in that folder. AutoMate does not encrypt the file: anyone
+        who can open that folder can read it, and a cloud folder is stored by that service under its own terms. The
+        developer never receives it. You can turn automatic backup off in Settings, Backup at any time; files already in
+        the folder stay until you delete them.
       </p>
       <h3>Android backup</h3>
       <p>
@@ -175,7 +314,7 @@ const path = '/privacy/';
       <h2>Changes and contact</h2>
       <p>
         When the policy changes, the updated version ships with the app update and the date on the in-app policy changes
-        with it. Questions go to the developer at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        with it. Any change to how drive or location data is handled will be noted here and in the app before it takes effect. Questions go to the developer at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </section>
   </article>
