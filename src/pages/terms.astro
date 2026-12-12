@@ -2,7 +2,7 @@
 // Terms of service for the AutoMate Android app. Linked from the Play Console
 // app-level trader declaration and the site footer.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONTACT_EMAIL, APP_PRIVACY_URL } from '../lib/facts';
+import { CONTACT_EMAIL } from '../lib/facts';
 
 const path = '/terms/';
 ---
@@ -11,15 +11,14 @@ const path = '/terms/';
   title="Terms of service | AutoMate car expense tracker"
   description="The terms for using the AutoMate Android app: what you can expect from it, what it is not, and how to reach the developer."
   path={path}
-  ogSlug="privacy"
+  ogSlug="terms"
   breadcrumbs={[{ name: 'Terms', path }]}
 >
   <article class="doc wrap">
     <header class="doc-head">
       <h1>Terms of service</h1>
       <p class="lede">
-        These are the terms for using the AutoMate Android app. By installing or using the app you agree to them. This
-        page is the governing copy.
+        These are the terms for using the AutoMate Android app. By installing or using the app you agree to them.
       </p>
       <p class="lede"><strong>Last updated:</strong> December 12, 2026</p>
     </header>
@@ -49,9 +48,10 @@ const path = '/terms/';
       <h2>Your data</h2>
       <p>
         The records you enter belong to you. They are stored on your phone, and you can export or delete them at any
-        time. How the app handles data is described in the <a href={APP_PRIVACY_URL}>privacy policy</a>. Because your
-        records live on your device, you are responsible for keeping backups; we cannot recover data lost with a phone or
-        an uninstall.
+        time. How the app handles data is described in the <a href="/privacy/">privacy policy</a>. Because your
+        records live on your device, you are responsible for keeping backups, for example with the Backup section or
+        Automatic backup in the app’s Settings. We never hold a copy of your records, so we cannot recover data lost with
+        a phone or an uninstall.
       </p>
     </section>
 
@@ -63,8 +63,9 @@ const path = '/terms/';
         started late, ended early or measured inaccurately. Check your drive log and correct it where needed.
       </p>
       <p>
-        Never use the app while driving. Enter or review records only when the vehicle is safely parked, and obey all
-        traffic laws.
+        Drive detection records in the background on its own, so you never need to touch or look at the app while driving.
+        Do not interact with the app while driving. Enter or review records only when the vehicle is safely parked, and
+        obey all traffic laws.
       </p>
     </section>
 
@@ -77,13 +78,18 @@ const path = '/terms/';
         claim, is complete and accurate. Always follow your vehicle manufacturer’s maintenance schedule and safety recall
         instructions.
       </p>
+      <p>
+        Recall and reported-problem information comes from the US government’s NHTSA service. It may be incomplete or
+        delayed, and the app showing no recalls does not mean none exist. Check with NHTSA or your dealer.
+      </p>
     </section>
 
     <section>
       <h2>No warranty</h2>
       <p>
         The app is provided “as is” and “as available”, without warranties of any kind, express or implied, including
-        fitness for a particular purpose. We do not promise the app will be error-free or always available.
+        fitness for a particular purpose. We do not promise the app will be error-free or always available. This does not
+        affect your statutory rights as a consumer.
       </p>
     </section>
 
@@ -93,7 +99,9 @@ const path = '/terms/';
         To the fullest extent the law allows, we are not liable for any indirect, incidental, special or consequential
         loss, including lost data, lost profits, tax penalties or vehicle damage, arising from your use of the app. Our
         total liability for any claim relating to the app is limited to the amount you paid us for it in the twelve
-        months before the claim, or US$10 if you paid nothing. Nothing in these terms limits rights you have under
+        months before the claim, or US$10 if you paid nothing. Nothing in these terms excludes or limits liability
+        for death or personal injury caused by negligence, for fraud, gross negligence or wilful misconduct, or for
+        anything else that cannot be excluded or limited by law, and it does not limit rights you have under
         consumer-protection law that cannot be waived.
       </p>
     </section>
@@ -108,8 +116,9 @@ const path = '/terms/';
     <section>
       <h2>Changes and contact</h2>
       <p>
-        We may update these terms. The date at the top of this page shows when they last changed, and continuing to use
-        the app after a change means you accept the updated terms. Questions go to
+        We may update these terms. The date at the top of this page shows when they last changed, and if a change
+        materially affects you, we will note it in the app’s What’s new or on this page before it takes effect.
+        Continuing to use the app after that means you accept the updated terms. Questions go to
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </section>

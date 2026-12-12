@@ -29,6 +29,11 @@ export async function ogCards(): Promise<OgCard[]> {
       sub: 'The AutoMate privacy policy, in plain words.',
     },
     {
+      slug: 'terms',
+      headline: 'The AutoMate terms of service.',
+      sub: 'What to expect from the app, in plain words.',
+    },
+    {
       slug: 'blog',
       headline: 'What a car really costs to run',
       sub: 'Guides from the makers of AutoMate.',
