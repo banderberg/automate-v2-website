@@ -1,0 +1,117 @@
+---
+// Terms of service for the AutoMate Android app. Linked from the Play Console
+// app-level trader declaration and the site footer.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, APP_PRIVACY_URL } from '../lib/facts';
+
+const path = '/terms/';
+---
+
+<BaseLayout
+  title="Terms of service | AutoMate car expense tracker"
+  description="The terms for using the AutoMate Android app: what you can expect from it, what it is not, and how to reach the developer."
+  path={path}
+  ogSlug="privacy"
+  breadcrumbs={[{ name: 'Terms', path }]}
+>
+  <article class="doc wrap">
+    <header class="doc-head">
+      <h1>Terms of service</h1>
+      <p class="lede">
+        These are the terms for using the AutoMate Android app. By installing or using the app you agree to them. This
+        page is the governing copy.
+      </p>
+      <p class="lede"><strong>Last updated:</strong> December 12, 2026</p>
+    </header>
+
+    <section>
+      <h2>Who we are</h2>
+      <p>
+        AutoMate is made by one independent developer (“we”, “us”). You can reach us at
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Using the app</h2>
+      <p>
+        We give you a personal, non-exclusive, non-transferable licence to use AutoMate on Android devices you own or
+        control, for your own records, including records for your work or business. You may not copy, resell or
+        redistribute the app, reverse-engineer it except where the law allows, or use it to break any law.
+      </p>
+      <p>
+        Your use of the app is also subject to the Google Play Terms of Service. Free features may change, and if the app
+        ever offers paid features, purchases are handled by Google Play under Google Play’s terms and refund policy.
+      </p>
+    </section>
+
+    <section>
+      <h2>Your data</h2>
+      <p>
+        The records you enter belong to you. They are stored on your phone, and you can export or delete them at any
+        time. How the app handles data is described in the <a href={APP_PRIVACY_URL}>privacy policy</a>. Because your
+        records live on your device, you are responsible for keeping backups; we cannot recover data lost with a phone or
+        an uninstall.
+      </p>
+    </section>
+
+    <section>
+      <h2>Drive detection and driving safety</h2>
+      <p>
+        Automatic drive detection is optional. When it is on, the app uses your phone’s location and activity sensors to
+        record drives. Detection depends on your phone, its battery settings and GPS signal, so drives can be missed,
+        started late, ended early or measured inaccurately. Check your drive log and correct it where needed.
+      </p>
+      <p>
+        Never use the app while driving. Enter or review records only when the vehicle is safely parked, and obey all
+        traffic laws.
+      </p>
+    </section>
+
+    <section>
+      <h2>Not professional advice</h2>
+      <p>
+        AutoMate’s figures, including fuel economy, costs, mileage logs, reports and maintenance reminders, are estimates
+        based on what you enter and what your phone measures. They are not tax, legal, financial or mechanical advice.
+        You are responsible for checking that any record you rely on, for example for a tax deduction or an expense
+        claim, is complete and accurate. Always follow your vehicle manufacturer’s maintenance schedule and safety recall
+        instructions.
+      </p>
+    </section>
+
+    <section>
+      <h2>No warranty</h2>
+      <p>
+        The app is provided “as is” and “as available”, without warranties of any kind, express or implied, including
+        fitness for a particular purpose. We do not promise the app will be error-free or always available.
+      </p>
+    </section>
+
+    <section>
+      <h2>Limitation of liability</h2>
+      <p>
+        To the fullest extent the law allows, we are not liable for any indirect, incidental, special or consequential
+        loss, including lost data, lost profits, tax penalties or vehicle damage, arising from your use of the app. Our
+        total liability for any claim relating to the app is limited to the amount you paid us for it in the twelve
+        months before the claim, or US$10 if you paid nothing. Nothing in these terms limits rights you have under
+        consumer-protection law that cannot be waived.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ending use</h2>
+      <p>
+        You can stop using the app at any time by uninstalling it. We may stop offering or updating the app at any time.
+      </p>
+    </section>
+
+    <section>
+      <h2>Changes and contact</h2>
+      <p>
+        We may update these terms. The date at the top of this page shows when they last changed, and continuing to use
+        the app after a change means you accept the updated terms. Questions go to
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>
