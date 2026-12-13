@@ -21,7 +21,7 @@ const path = '/privacy/';
         This is the privacy policy of the AutoMate Android app. This page is the governing copy; the app and its
         Play Store listing link here.
       </p>
-      <p class="lede"><strong>Last updated:</strong> December 8, 2026</p>
+      <p class="lede"><strong>Last updated:</strong> December 13, 2026</p>
     </header>
 
     <section>
@@ -29,7 +29,7 @@ const path = '/privacy/';
       <ul>
         <li>Your vehicles, fill-ups, services, expenses and reminders are stored on your phone. There is no AutoMate account or AutoMate server holding them. Android’s own backup may copy them to your Google account (see below).</li>
         <li>The app shows no ads and sells no data. Data goes only to the service providers named below.</li>
-        <li>Automatic drive detection is optional and off by default. If you turn it on, AutoMate uses your location in the background to record your drives. Routes are stored on your phone, never uploaded to us or any third party by AutoMate.</li>
+        <li>Automatic drive detection is optional and off by default. If you turn it on, AutoMate collects location data to record your drives, even when the app is closed or not in use. Routes are stored on your phone, never uploaded to us or any third party by AutoMate.</li>
         <li>It sends pseudonymous crash reports and usage statistics. You can turn usage statistics off.</li>
         <li>To check for safety recalls, each vehicle’s year, make and model are sent to the US government’s free NHTSA recall service, and a saved VIN to NHTSA’s VIN decoder. You can turn recall checks off.</li>
       </ul>
@@ -126,9 +126,12 @@ const path = '/privacy/';
         <strong>Settings, Drive detection</strong> and complete the permission steps. When it is on, AutoMate detects
         when you start and stop driving and records each drive so you can mark it as Business or Personal.
       </p>
-      <p>The app shows this disclosure before it asks for location permission:</p>
       <p>
-        “AutoMate uses your location in the background to detect and record your drives, even when the app is closed.
+        Before Android asks for location permission, the app shows this disclosure with two choices,
+        <strong>Agree</strong> and <strong>No thanks</strong>. Android is asked only after you tap Agree:
+      </p>
+      <p>
+        “AutoMate collects location data to detect and record your drives, even when the app is closed or not in use.
         Routes are stored on this phone and in your backups. Start and end points are sent to Android’s address service
         to show street addresses.”
       </p>
