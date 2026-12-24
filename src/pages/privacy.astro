@@ -21,13 +21,13 @@ const path = '/privacy/';
         This is the privacy policy of the AutoMate Android app. This page is the governing copy; the app and its
         Play Store listing link here.
       </p>
-      <p class="lede"><strong>Last updated:</strong> December 13, 2026</p>
+      <p class="lede"><strong>Last updated:</strong> December 24, 2026</p>
     </header>
 
     <section>
       <h2>The short version</h2>
       <ul>
-        <li>Your vehicles, fill-ups, services, expenses and reminders are stored on your phone. There is no AutoMate account or AutoMate server holding them. Android’s own backup may copy them to your Google account (see below).</li>
+        <li>Your vehicles, fill-ups, services, expenses, reminders, and any work shifts and earnings you add are stored on your phone. There is no AutoMate account or AutoMate server holding them. Android’s own backup may copy them to your Google account (see below).</li>
         <li>The app shows no ads and sells no data. Data goes only to the service providers named below.</li>
         <li>Automatic drive detection is optional and off by default. If you turn it on, AutoMate collects location data to record your drives, even when the app is closed or not in use. Routes are stored on your phone, never uploaded to us or any third party by AutoMate.</li>
         <li>It sends pseudonymous crash reports and usage statistics. You can turn usage statistics off.</li>
@@ -38,8 +38,8 @@ const path = '/privacy/';
     <section>
       <h2>Data storage</h2>
       <p>
-        Everything you enter (vehicles, fuel logs, service records, expenses, reminders and settings) is stored locally
-        on your device in a SQLite database. There is no AutoMate account, cloud storage or remote database for your
+        Everything you enter (vehicles, fuel logs, service records, expenses, reminders, earnings, tips, work shifts, work
+        expenses and settings) is stored locally on your device in a SQLite database. There is no AutoMate account, cloud storage or remote database for your
         records. Your records leave your device only when you choose to export or back them up (including automatic backup to a folder you pick), or when Android’s
         built-in backup copies them to your Google account (described under “Export, backup and restore”).
       </p>
@@ -89,7 +89,14 @@ const path = '/privacy/';
         step was reached, and how many drives were saved (counts only). For each recorded drive it records the phone’s
         battery level at the start and end of recording, whether it was charging, how long it recorded and how often it
         took a location fix, so we can measure how much battery drive recording uses (no location, time of day or drive
-        details). Analytics events never contain locations, addresses, routes or distances. It is tied to a random Firebase installation ID, not to your name or email, and includes no names, email addresses or phone numbers.
+        details). Analytics events never contain earnings, tips, pay, shift times, platform names, locations, addresses, routes or distances. It is tied to a random Firebase installation ID, not to your name or email, and includes no names, email addresses or phone numbers.
+      </p>
+      <p>
+        If you use the Work features (“I get paid to drive”), it records that a shift, an earning or a work expense was
+        added or changed, and that a work or tax setting was turned on or off, as counts, on/off flags and fixed choices
+        only (for example how many apps a shift was tagged with, whether tips were typed, or which late-start choice was
+        picked, such as “15 min ago”). It never records an amount,
+        a date, a time, an app name or a distance from them.
       </p>
       <p>
         You can turn this off at any time in <strong>Settings, Privacy, Share Usage Data</strong>. When it is off, no
@@ -110,6 +117,7 @@ const path = '/privacy/';
       <h2>What the app does not do</h2>
       <ul>
         <li>No routes, locations or drive history uploaded to our servers or any third-party server.</li>
+        <li>No earnings, tips, pay, shift times or platform names sent to us or to any third party by AutoMate.</li>
         <li>No advertising SDKs or ad tracking.</li>
         <li>No user profiling.</li>
         <li>No cookies or web beacons.</li>
@@ -220,6 +228,27 @@ const path = '/privacy/';
       </ul>
     </section>
 
+    <section id="earnings-and-shifts">
+      <h2>Earnings and shifts</h2>
+      <p>
+        The Work features are optional and off until you turn on “I get paid to drive”. If you use them, AutoMate stores:
+      </p>
+      <ul>
+        <li><strong>Shifts:</strong> start and end times, the apps you tag them with, and odometer values if you type them.</li>
+        <li><strong>Earnings:</strong> for each app and period, the pay, tips and bonuses, plus any fees, trip counts or notes you add.</li>
+        <li><strong>Work expenses:</strong> the type, amount, date, the share you use for work, and any note.</li>
+        <li><strong>Tax set-aside:</strong> the percentage you choose, if you set one.</li>
+      </ul>
+      <p>
+        All of it stays in AutoMate’s database on your phone. AutoMate never sends it to us or to anyone else. It leaves
+        your phone only in your backups and in files you choose to share: the tax pack and the tax numbers PDF include
+        your earnings and work expenses. The standard CSV and PDF export in Settings does not list them.
+      </p>
+      <p>
+        App names such as “DoorDash” are text labels you pick or type. AutoMate does not connect to those companies.
+      </p>
+    </section>
+
     <section>
       <h2>Permissions</h2>
       <p>Each permission is requested only when you take an action that needs it, never on first launch. Background location is used only after you turn on automatic drive detection.</p>
@@ -255,9 +284,10 @@ const path = '/privacy/';
       </p>
       <h3>Notifications</h3>
       <p>
-        When you create your first maintenance reminder, or when you turn on automatic drive detection. They allow local
-        reminders for maintenance items you configured (for example, “Oil change due for My Car”), the notification
-        Android requires while a drive is being recorded, and a message when a drive has been saved. These notifications
+        When you create your first maintenance reminder, turn on automatic drive detection, or turn on a feature that
+        uses them, such as estimated-tax reminders. They allow local reminders (for example, “Oil change due for My
+        Car”, or an estimated-tax date), the notification Android requires while a drive is being recorded, a
+        notification while a work shift is open, and a message when a drive has been saved. These notifications
         are generated entirely on your device. AutoMate does not use push notifications from a server, and no
         notification data goes to or from any external service.
       </p>
@@ -269,12 +299,17 @@ const path = '/privacy/';
         You can export your data as CSV or PDF at any time, filtered by vehicle and date range. You can also back up
         your database to a file and restore it later. Both are shared through your phone’s standard share sheet, so you
         decide where the file goes. The backup file includes everything in your database, including any drives and routes
-        recorded by automatic drive detection.
+        recorded by automatic drive detection, and any shifts, earnings and work expenses.
+      </p>
+      <p>
+        You can also share a tax pack: one ZIP file for a year with your drive log, car expenses and tax numbers, your
+        earnings and work expenses if you logged any, and your receipt photos if you include them. AutoMate makes it on
+        your phone, and you choose where it goes.
       </p>
       <h3>Automatic backup</h3>
       <p>
         If you turn on automatic backup, AutoMate saves a backup file into a folder you choose, such as a Google Drive
-        folder. It contains your records database and, unless they are too large, the photos and documents you attached.
+        folder. It contains your records database (including shifts, earnings and work expenses) and, unless they are too large, the photos and documents you attached.
         AutoMate makes it when you leave the app after changing something, keeps the newest automatic copy and deletes
         older automatic copies. It never changes other files in that folder. AutoMate does not encrypt the file: anyone
         who can open that folder can read it, and a cloud folder is stored by that service under its own terms. The
@@ -284,7 +319,7 @@ const path = '/privacy/';
       <h3>Android backup</h3>
       <p>
         AutoMate allows Android’s built-in backup. If backup is turned on in your phone’s settings, Android may copy
-        AutoMate’s data (your records database, the photos and documents you attached, and exports saved in the app) to
+        AutoMate’s data (your records database, including shifts, earnings and work expenses, the photos and documents you attached, and exports saved in the app) to
         your Google account, and puts it back when you reinstall AutoMate or set up a new phone. Android and Google run
         this backup, not AutoMate: the developer never receives this copy and cannot see it.
       </p>
